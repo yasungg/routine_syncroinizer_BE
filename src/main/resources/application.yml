@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: routine-syncronizer
+  datasource:
+    url: jdbc:mysql://localhost:3306/routine_syncronizer_db?serverTimezone=Asia/Seoul
+    username: server_app_path
+    password: dksdnwjd3306!@
+  jpa:
+    hibernate:
+      ddl-auto: create

@@ -1,0 +1,23 @@
+services:
+  mysql:
+    # docker hub에서 mySQL의 최신 버전 이미지를 사용한다.
+    image: 'mysql:latest'
+    # 컨테이너 이름을 설정하여 식별하기 쉽게 한다.
+    container_name: 'routine_syncronizer_db'
+    environment:
+      # 생성할 DB의 이름을 지정한다. Spring 설정 파일의 데이터와 일치해야 한다.
+      - 'MYSQL_DATABASE=routine_syncronizer_server_db'
+      # mySQL USER가 사용할 비밃번호를 지정한다. Spring 설정 파일의 데이터와 일치해야 한다.
+      - 'MYSQL_PASSWORD=dksdnwjd3306!@'
+      # mySQL의 root 계정의 비밀번호를 설정한다. 매우 중요하므로 반드시 안전한 비밀번호를 설정해야 한다.
+      - 'MYSQL_ROOT_PASSWORD=3pdRa@GoN#137659!young89&%^'
+      # DB에 접근할 사용자 계정의 이름을 지정한다. Spring 설정 파일의 데이터와 일치해야 한다.
+      - 'MYSQL_USER=server_app_path'
+    # 로컬 PC의 3306 port를 Docker Container의 3306 port 와 연결한다.
+    # 이래야 Spring application이 localhost:3306으로 DB에 접근할 수 있다.
+    ports:
+      - '3306:3306'
+  redis:
+    image: 'redis:latest'
+    ports:
+      - '6379'
